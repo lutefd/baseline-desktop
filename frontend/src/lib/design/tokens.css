@@ -1,0 +1,30 @@
+:root {
+  --bg-top: #f8fbff;
+  --bg-bottom: #edf3ff;
+  --text-primary: #12263f;
+  --text-secondary: #60708a;
+  --accent: #1488e6;
+  --accent-soft: #d8ecff;
+  --tennis-green: #79c63b;
+
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --radius-badge: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --shadow-card: 0 12px 30px rgba(18, 38, 63, 0.12);
+
+  --glass-fill: rgba(255, 255, 255, 0.56);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-inner: rgba(255, 255, 255, 0.45);
+  --row-surface: rgba(255, 255, 255, 0.72);
+
+  --font-rounded: "Avenir Next Rounded", "Nunito", "SF Pro Rounded", "ui-rounded", "Helvetica Neue", sans-serif;
+}
