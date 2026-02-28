@@ -1,8 +1,8 @@
+@import './lib/design/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import './lib/design/tokens.css';
 
 :root {
   color: var(--text-primary);

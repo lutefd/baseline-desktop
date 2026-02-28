@@ -1,6 +1,5 @@
 <script lang="ts">
-  export type SyncState = 'ok' | 'pending' | 'failure';
-
+  type SyncState = 'ok' | 'pending' | 'failure';
   export let state: SyncState = 'ok';
   export let pendingCount = 0;
 

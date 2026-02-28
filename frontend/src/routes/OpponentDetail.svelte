@@ -1,15 +1,19 @@
 <script lang="ts">
   import GlassCard from '$lib/components/primitives/GlassCard.svelte';
   import { api } from '$lib/api/client';
-  import { opponents, refreshOpponents, selectedOpponent } from '$lib/state/app';
+  import type { Opponent, SessionDigest } from '$lib/api/dtos';
+  import { refreshOpponents, selectedOpponent } from '$lib/state/app';
 
   let message = '';
   let saving = false;
+  let form: Opponent | null = null;
+  let matchHistory: SessionDigest[] = [];
 
   $: form =
     $selectedOpponent && {
       ...$selectedOpponent.opponent
     };
+  $: matchHistory = $selectedOpponent ? $selectedOpponent.lastMatches : [];
 
   async function save() {
     if (!form) return;
@@ -64,7 +68,7 @@
     <GlassCard className="p-5">
       <h3 class="body-strong mb-2">Recent Match History</h3>
       <div class="grid gap-2">
-        {#each $selectedOpponent.lastMatches as match}
+        {#each matchHistory as match}
           <div class="row">
             <span>{new Date(match.startedAt).toLocaleDateString()}</span>
             <span>{match.result}</span>
