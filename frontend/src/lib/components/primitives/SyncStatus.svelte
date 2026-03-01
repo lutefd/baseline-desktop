@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { CloudAlert, CloudOff } from 'lucide-svelte';
+
   type SyncState = 'ok' | 'pending' | 'failure';
   export let state: SyncState = 'ok';
   export let pendingCount = 0;
@@ -7,6 +9,11 @@
 </script>
 
 <div class={`sync ${state}`}>
+  {#if state === 'failure'}
+    <CloudOff size={16} />
+  {:else if state === 'pending'}
+    <CloudAlert size={16} />
+  {/if}
   <span>{label}</span>
   {#if pendingCount > 0}
     <span class="badge">{pendingCount}</span>
@@ -15,36 +22,33 @@
 
 <style>
   .sync {
-    position: fixed;
-    top: 18px;
-    right: 18px;
-    z-index: 20;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
+    padding: 7px 12px;
     border-radius: var(--radius-pill);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    background: rgba(255, 255, 255, 0.8);
-    border: 1px solid rgba(18, 38, 63, 0.14);
+    background: rgba(245, 243, 239, 0.82);
+    border: 1px solid rgba(36, 36, 36, 0.14);
     transition: opacity 180ms ease, transform 180ms ease;
+    color: var(--text-primary);
   }
 
   .sync.pending {
-    color: #995d00;
+    color: #7a6025;
   }
 
   .sync.failure {
-    color: #9e2334;
+    color: #8b303d;
   }
 
   .badge {
-    min-width: 20px;
+    min-width: 18px;
     text-align: center;
     border-radius: var(--radius-pill);
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 1px 6px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    padding: 1px 5px;
   }
 </style>

@@ -2,40 +2,19 @@
   export let className = '';
 </script>
 
-<section class={`glass-card ${className}`}>
-  <div class="highlight"></div>
-  <div class="inner-stroke"></div>
+<div class={`glass-card ${className}`}>
   <slot />
-</section>
+</div>
 
 <style>
   .glass-card {
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-card);
-    border: 1px solid var(--glass-border);
-    background: var(--glass-fill);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(9px);
-    transition: opacity 180ms ease, transform 180ms ease;
-  }
-
-  .highlight {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
-    pointer-events: none;
-  }
-
-  .inner-stroke {
-    position: absolute;
-    inset: 1px;
-    border-radius: calc(var(--radius-card) - 1px);
-    border: 1px solid var(--glass-inner);
-    pointer-events: none;
-  }
-
-  .glass-card :global(*) {
-    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(248, 249, 251, 0.56);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05), 0 8px 28px rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 </style>

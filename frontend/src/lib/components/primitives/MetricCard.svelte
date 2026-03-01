@@ -8,6 +8,6 @@
 
 <GlassCard className="p-5">
   <p class="card-label mb-2">{label}</p>
-  <p class={`card-value ${accent ? 'text-accent' : 'text-text-primary'}`}>{value}</p>
+  <p class={`card-value ${accent ? 'text-brand' : 'text-text-primary'}`}>{value}</p>
   <slot />
 </GlassCard>
