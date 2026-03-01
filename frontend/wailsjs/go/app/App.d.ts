@@ -5,11 +5,15 @@ import {app} from '../models';
 
 export function FetchCorrelations():Promise<Array<models.CorrelationItem>>;
 
+export function FetchDeepAnalysis(arg1:string,arg2:string,arg3:string):Promise<models.DeepAnalysisResponse>;
+
 export function FetchOpponentDetail(arg1:string):Promise<models.OpponentAnalysis>;
 
 export function FetchOpponents():Promise<Array<models.Opponent>>;
 
 export function FetchOverview():Promise<models.OverviewResponse>;
+
+export function FetchSessions():Promise<Array<models.Session>>;
 
 export function FetchTrends():Promise<Array<models.TrendSeries>>;
 

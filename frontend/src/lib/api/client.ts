@@ -1,8 +1,10 @@
 import type {
   CorrelationItem,
+  DeepAnalysisResponse,
   Opponent,
   OpponentAnalysis,
   OverviewResponse,
+  Session,
   SyncPushResponse,
   TrendSeries
 } from './dtos';
@@ -19,9 +21,11 @@ declare global {
           FetchOverview: () => Promise<OverviewResponse>;
           FetchTrends: () => Promise<TrendSeries[]>;
           FetchCorrelations: () => Promise<CorrelationItem[]>;
+          FetchSessions: () => Promise<Session[]>;
           FetchOpponents: () => Promise<Opponent[]>;
           FetchOpponentDetail: (id: string) => Promise<OpponentAnalysis>;
           SaveOpponent: (opponent: Opponent) => Promise<SyncPushResponse>;
+          FetchDeepAnalysis: (granularity: string, from: string, to: string) => Promise<DeepAnalysisResponse>;
         };
       };
     };
@@ -41,7 +45,10 @@ export const api = {
   fetchOverview: () => backend().FetchOverview(),
   fetchTrends: () => backend().FetchTrends(),
   fetchCorrelations: () => backend().FetchCorrelations(),
+  fetchSessions: () => backend().FetchSessions(),
   fetchOpponents: () => backend().FetchOpponents(),
   fetchOpponentDetail: (id: string) => backend().FetchOpponentDetail(id),
-  saveOpponent: (opponent: Opponent) => backend().SaveOpponent(opponent)
+  saveOpponent: (opponent: Opponent) => backend().SaveOpponent(opponent),
+  fetchDeepAnalysis: (granularity: string, from: string, to: string) =>
+    backend().FetchDeepAnalysis(granularity, from, to)
 };

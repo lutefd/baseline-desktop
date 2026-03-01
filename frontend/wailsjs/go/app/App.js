@@ -6,6 +6,10 @@ export function FetchCorrelations() {
   return window['go']['app']['App']['FetchCorrelations']();
 }
 
+export function FetchDeepAnalysis(arg1, arg2, arg3) {
+  return window['go']['app']['App']['FetchDeepAnalysis'](arg1, arg2, arg3);
+}
+
 export function FetchOpponentDetail(arg1) {
   return window['go']['app']['App']['FetchOpponentDetail'](arg1);
 }
@@ -16,6 +20,10 @@ export function FetchOpponents() {
 
 export function FetchOverview() {
   return window['go']['app']['App']['FetchOverview']();
+}
+
+export function FetchSessions() {
+  return window['go']['app']['App']['FetchSessions']();
 }
 
 export function FetchTrends() {
