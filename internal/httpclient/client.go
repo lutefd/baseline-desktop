@@ -8,7 +8,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"path"
 	"strings"
 	"time"
 )
@@ -58,6 +57,10 @@ func (c *Client) GetJSON(ctx context.Context, endpoint string, auth bool, out in
 	return nil
 }
 
+func (c *Client) GetRaw(ctx context.Context, endpoint string, auth bool) ([]byte, error) {
+	return c.do(ctx, http.MethodGet, endpoint, auth, nil)
+}
+
 func (c *Client) PostJSON(ctx context.Context, endpoint string, auth bool, payload interface{}, out interface{}) error {
 	body, err := c.do(ctx, http.MethodPost, endpoint, auth, payload)
 	if err != nil {
@@ -77,7 +80,11 @@ func (c *Client) do(ctx context.Context, method, endpoint string, auth bool, pay
 	if err != nil {
 		return nil, err
 	}
-	u.Path = path.Join(u.Path, endpoint)
+	ref, err := url.Parse(strings.TrimPrefix(endpoint, "/"))
+	if err != nil {
+		return nil, fmt.Errorf("parse endpoint %s: %w", endpoint, err)
+	}
+	u = u.ResolveReference(ref)
 
 	var body io.Reader
 	if payload != nil {
